@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from hmksite import build, CO, REG, REGOR, RATE, F, WARN1, WARN2, WARN3
+from hmksite import build, CO, REG, REGOR, RATE, F
 
 # ── 시그니처: 유찰 계단 SVG ─────────────────────────────────
 def y(v): return round(270 - (v / 100) * 230, 1)
@@ -49,32 +49,6 @@ STAIR = f"""
 </figure>
 """
 
-# ── 법정 필수 표시 패널 ─────────────────────────────────────
-LEGAL = f"""
-<section class="sec--tight" style="background:var(--paper)">
- <div class="wrap">
-  <div class="legalcard">
-    <p class="legalcard__t">대부업법 제9조에 따른 필수 표시사항
-      <small>Mandatory disclosure</small></p>
-    <p style="font-size:15px;color:var(--muted)">대부계약을 검토하시기 전에 아래 내용을 먼저 확인해 주세요.</p>
-    <div class="legalgrid">
-      <dl><dt>상호 / 대표자</dt><dd>{CO['short']}<small>대표이사 {CO['ceo']}</small></dd></dl>
-      <dl><dt>대부업 등록번호</dt><dd>{REG}<small>등록기관 {REGOR}</small></dd></dl>
-      <dl><dt>대부이자율</dt><dd>{RATE} ~ 연 20.00%<small>연 이자율 환산 기준 · 법정 최고금리 이내</small></dd></dl>
-      <dl><dt>연체이자율</dt><dd>약정이자율 + 연 3%p 이내<small>어떤 경우에도 연 20.00%를 넘지 않습니다</small></dd></dl>
-      <dl><dt>이자 외 부대비용</dt><dd>근저당권 설정·말소 비용 등<small>등록면허세·지방교육세·법무사 보수·감정평가 수수료·인지대 등 실비</small></dd></dl>
-      <dl><dt>조기상환조건</dt><dd>중도상환수수료 {F % '0.00%'}<small>상환 시점과 잔여기간에 따라 달라집니다</small></dd></dl>
-    </div>
-    <p class="warnline">
-      <span>{WARN1}</span>
-      <span>{WARN2}</span>
-      <span>{WARN3}</span>
-    </p>
-  </div>
- </div>
-</section>
-"""
-
 BODY = f"""
 <section class="hero">
  <div class="wrap hero__grid">
@@ -86,19 +60,18 @@ BODY = f"""
     {CO['short']}는 그 권리관계를 먼저 읽고, 정리할 수 있는 물건에 담보 여력만큼 자금을 실행합니다.</p>
     <div class="btn-row hero__btns">
       <a class="btn btn--primary" href="contact.html">담보 상담 신청</a>
-      <a class="btn btn--ghost" href="loan-rates.html">이자율·비용 먼저 보기</a>
+      <a class="btn btn--ghost" href="loan-mortgage.html">대부상품 살펴보기</a>
     </div>
     <div class="hero__stat">
-      <div><b>연 20.00%</b><span>법정 최고금리 상한 준수</span></div>
-      <div><b>{F % '1영업일'}</b><span>상담 접수 후 1차 회신</span></div>
       <div><b>3개 채널</b><span>경매 · 공매 · NPL</span></div>
+      <div><b>{F % '1영업일'}</b><span>상담 접수 후 1차 회신</span></div>
+      <div><b>사건번호 하나</b><span>검토 시작에 필요한 자료</span></div>
     </div>
   </div>
   <div>{STAIR}</div>
  </div>
 </section>
 
-{LEGAL}
 
 <section class="sec sec--white">
  <div class="wrap">
@@ -214,8 +187,8 @@ BODY = f"""
       <li>대부이자율은 어떤 경우에도 연 20.00%를 넘을 수 없습니다. 수수료·사례금·공제금 등 명목이 무엇이든
       대출과 관련해 받는 돈은 모두 이자로 봅니다.</li>
       <li>대출을 받으면 신용평점이 내려갈 수 있고, 이후 다른 금융거래에 영향을 줄 수 있습니다.</li>
-      <li>중개수수료를 요구하거나 받는 것은 불법입니다. 저희 직원이나 대리인을 사칭해 수수료를 요구하는
-      연락을 받으시면 즉시 대표전화로 확인해 주십시오.</li>
+      <li>저희는 어떤 명목으로도 별도의 중개수수료를 받지 않습니다. 직원이나 대리인을 사칭해
+      수수료를 요구하는 연락을 받으시면 즉시 대표전화로 확인해 주십시오.</li>
       <li>계약서와 약관은 반드시 받아서 보관하시고, 이해되지 않는 조항은 서명 전에 물어보시기 바랍니다.</li>
       <li>불법 채권추심 피해가 발생하면 금융감독원(1332)이나 경찰(112)에 신고하실 수 있습니다.</li>
     </ul>

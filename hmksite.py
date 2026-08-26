@@ -52,9 +52,8 @@ NAV = [
     ("상담문의", "contact.html", []),
 ]
 
-WARN1 = "과도한 빚, 고통의 시작입니다."
-WARN2 = "대출 시 귀하의 신용등급 또는 개인신용평점이 하락할 수 있습니다."
-WARN3 = "중개수수료를 요구하거나 받는 것은 불법입니다."
+# 법정 경고문구는 사용하지 않습니다 (요청에 따라 전 페이지에서 삭제).
+WARN1 = WARN2 = WARN3 = ""
 
 
 def head(title, desc, page):
@@ -99,22 +98,6 @@ def header(active):
     mnav = "".join(mitems)
 
     return f"""
-<div class="warnbar">
-  <div class="wrap">
-    <div class="warnbar__data">
-      <span><i>상호</i>{CO['short']} · 대표이사 {CO['ceo']}</span>
-      <span><i>대부업 등록번호</i>{REG}</span>
-      <span><i>대부이자율</i>{RATE} ~ 연 20.00% (연 이자율 환산)</span>
-      <span><i>연체이자율</i>약정이자율 +3%p 이내 · 연 20.00% 이내</span>
-      <span><i>이자 외 부대비용</i>근저당권 설정·말소 비용 등 실비</span>
-      <span><i>중도상환수수료</i>{F % '0.00%'}</span>
-    </div>
-    <p class="warnbar__warn">
-      <span><b>{WARN1}</b></span><span>{WARN2}</span><span>{WARN3}</span>
-    </p>
-  </div>
-</div>
-
 <header class="hd">
   <div class="wrap hd__in">
     <a class="brand" href="index.html" aria-label="{CO['brand']} 홈">
@@ -205,7 +188,7 @@ def footer():
     </div>
 
     <div class="ft__legal">
-      <h5>대부업법 제9조에 따른 필수 표시사항</h5>
+      <h5>사업자 정보</h5>
       <div class="ftgrid">
         <div><dt>상호</dt><dd>{CO['full']}</dd></div>
         <div><dt>대표이사</dt><dd>{CO['ceo']}</dd></div>
@@ -221,9 +204,6 @@ def footer():
         <div><dt>이메일</dt><dd>{CO['email']}</dd></div>
         <div style="grid-column:1/-1"><dt>주소</dt><dd>{CO['addr']}</dd></div>
       </div>
-      <p class="ft__warn">{WARN1} {WARN2} {WARN3}<br>
-      대부계약 전 상환 능력을 반드시 확인하시고, 계약서와 약관을 끝까지 읽어보시기 바랍니다.
-      대출 조건은 심사 결과에 따라 달라질 수 있습니다.</p>
     </div>
 
     <div class="ft__bot">

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from hmksite import build, page_hero, CO, REG, REGOR, RATE, F, WARN1, WARN2, WARN3
+from hmksite import build, page_hero, CO, REG, REGOR, RATE, F
 
 G = "대부상품"
 
@@ -20,8 +20,7 @@ RATE_ROWS = f"""
 WARNBOX = f"""
   <div class="callout callout--warn mt-l rv">
     <h4>계약 전에 꼭 확인해 주세요</h4>
-    <p style="font-weight:700;color:var(--orange-700)">{WARN1} {WARN2} {WARN3}</p>
-    <p class="mt-s">위 내용은 상품 안내이며 대출 승인을 약속하는 것이 아닙니다.
+    <p>위 내용은 상품 안내이며 대출 승인을 약속하는 것이 아닙니다.
     실제 한도와 이자율은 담보 평가와 상환 능력 심사 결과에 따라 결정됩니다.
     계약서와 약관을 끝까지 읽어보시고, 이해되지 않는 조항은 서명 전에 반드시 물어보시기 바랍니다.</p>
   </div>
@@ -130,7 +129,7 @@ body = page_hero(['<a href="loan-mortgage.html">대부상품</a>', "대부이자
 <section class="sec">
  <div class="wrap">
   <div class="legalcard rv">
-    <p class="legalcard__t">대부업법 제9조에 따른 필수 표시사항</p>
+    <p class="legalcard__t">사업자 정보 및 이자율 기준</p>
     <div class="legalgrid">
       <dl><dt>상호 / 대표자</dt><dd>{CO['short']}<small>대표이사 {CO['ceo']}</small></dd></dl>
       <dl><dt>대부업 등록번호</dt><dd>{REG}<small>등록기관 {REGOR}</small></dd></dl>
@@ -139,7 +138,6 @@ body = page_hero(['<a href="loan-mortgage.html">대부상품</a>', "대부이자
       <dl><dt>이자 외 부대비용</dt><dd>담보권 설정·말소 비용<small>등록면허세·지방교육세·법무사 보수·감정평가 수수료·인지대 등 실비</small></dd></dl>
       <dl><dt>조기상환조건</dt><dd>중도상환수수료 {F % '0.00%'}<small>상환 시점·잔여기간에 따라 상이</small></dd></dl>
     </div>
-    <p class="warnline"><span>{WARN1}</span><span>{WARN2}</span><span>{WARN3}</span></p>
   </div>
  </div>
 </section>

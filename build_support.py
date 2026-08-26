@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from hmksite import build, page_hero, CO, REG, REGOR, PIC, F, WARN1, WARN2, WARN3
+from hmksite import build, page_hero, CO, REG, REGOR, PIC, F
 
 G = "고객지원"
 
@@ -74,9 +74,9 @@ faqs = [
      "연체가 이어지면 담보권 실행 절차로 넘어갈 수 있습니다. "
      "상환이 어려워지시면 연체되기 전에 먼저 연락 주십시오. 조정할 수 있는 방법을 함께 찾습니다."),
     ("중개수수료를 요구받았습니다.",
-     "중개수수료를 요구하거나 받는 것은 불법입니다. 저희는 어떤 명목으로도 별도의 중개수수료를 받지 않습니다. "
+     "저희는 어떤 명목으로도 별도의 중개수수료를 받지 않습니다. "
      "직원이나 대리인을 사칭한 요구를 받으셨다면 즉시 대표전화로 확인해 주시고, "
-     "금융감독원(1332) 또는 경찰(112)에 신고하실 수 있습니다."),
+     "필요하시면 금융감독원(1332)이나 경찰(112)에 문의하실 수 있습니다."),
     ("추심 연락이 불편합니다.",
      "채권의 공정한 추심에 관한 법률이 정한 절차와 시간을 지킵니다. "
      "폭행·협박, 반복적인 야간 연락, 가족이나 직장에 채무 사실을 알리는 행위는 모두 금지되어 있습니다. "
@@ -178,7 +178,6 @@ body = page_hero(['<a href="notice.html">고객지원</a>', "금융소비자 보
       <div class="crow"><dt>주소</dt><dd>{CO['addr']}</dd></div>
       <div class="crow"><dt>처리 기간</dt><dd>접수일로부터 {F % '00'}영업일 이내 회신</dd></div>
     </dl>
-    <p class="formnote">{WARN1} {WARN2} {WARN3}</p>
   </div>
  </div>
 </section>
@@ -258,8 +257,7 @@ body = page_hero(["상담문의"], "상담 신청",
       <p id="formMsg" class="formnote" role="status" aria-live="polite"></p>
       <p class="formnote" style="border-top:1px solid var(--line-2);padding-top:14px">
         신청서 제출은 대출 신청이 아니며, 접수만으로 승인이 결정되지 않습니다.
-        실제 조건은 담보 평가와 상환 능력 심사 결과에 따라 정해집니다.<br>
-        <b style="color:var(--orange-700)">{WARN1} {WARN2} {WARN3}</b></p>
+        실제 조건은 담보 평가와 상환 능력 심사 결과에 따라 정해집니다.</p>
     </form>
   </div>
  </div>
