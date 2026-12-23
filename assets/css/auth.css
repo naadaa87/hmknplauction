@@ -1,0 +1,112 @@
+/* =====================================================================
+   HMK대부 — 회원 페이지 (회원가입 / 로그인 / 마이페이지)
+   style.css 를 기준으로 필요한 부분만 더합니다.
+   ===================================================================== */
+
+/* ── 머리말 로그인 링크 ─────────────────────────────────────── */
+.hd__auth{display:flex;align-items:center;gap:14px;font-size:14.5px;font-weight:600;flex:none}
+.hd__auth a{color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+.hd__auth a:hover{color:var(--orange)}
+.hd__auth a.me{color:var(--navy);font-weight:700}
+.hd__auth::after{content:"";width:1px;height:14px;background:var(--line);order:-1}
+.hd__auth button{background:none;border:0;padding:0;font:inherit;font-weight:600;
+  color:var(--muted);cursor:pointer}
+.hd__auth button:hover{color:var(--orange)}
+@media (max-width:1180px){ .hd__auth{display:none} }
+
+.mnav__auth{display:flex;gap:9px;margin-bottom:12px}
+.mnav__auth a,.mnav__auth button{flex:1;text-align:center;padding:13px 10px;border-radius:var(--radius);
+  border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:700;color:var(--navy);
+  cursor:pointer;font-family:inherit}
+.mnav__auth a.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ── 배치 ───────────────────────────────────────────────────── */
+.authwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr);
+  gap:clamp(24px,3.4vw,44px);align-items:start}
+.authnarrow{max-width:460px;margin:0 auto}
+.authside{position:sticky;top:110px}
+
+/* ── 폼 보강 ────────────────────────────────────────────────── */
+.lbl{display:block;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
+.lbl i{color:var(--orange);font-style:normal;margin-left:4px}
+.lbl .opt{font-size:13.5px;font-weight:500;color:var(--muted-2);margin-left:5px}
+.form input[type=text],.form input[type=tel],.form input[type=email],
+.form input[type=password],.form select{
+  width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;
+  font:inherit;font-size:16.5px;background:#fff;color:var(--ink);transition:.15s}
+.form input:focus,.form select:focus{border-color:var(--orange);outline:none}
+.form input.bad{border-color:#C0392B}
+.form input.good{border-color:#1F7A5C}
+.hint{font-size:13px;color:var(--muted-2);margin-top:6px;line-height:1.6}
+.hint.bad{color:#C0392B;font-weight:600}
+.hint.good{color:#1F7A5C;font-weight:600}
+
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.rad{flex:1;min-width:130px;position:relative}
+.rad input{position:absolute;opacity:0;width:0;height:0}
+.rad span{display:block;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;
+  text-align:center;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;
+  background:#fff;transition:.15s}
+.rad input:checked + span{border-color:var(--orange);background:var(--orange-050);
+  color:var(--orange-700);font-weight:700}
+.rad input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+
+.chks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{position:relative}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk span{display:block;padding:9px 16px;border:1.5px solid var(--line);border-radius:100px;
+  font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;background:#fff;transition:.15s}
+.chk input:checked + span{border-color:var(--orange);background:var(--orange-050);color:var(--orange-700)}
+.chk input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+
+.agreebox{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  background:#FBFCFD;margin-bottom:24px}
+.agreebox .agree{margin-bottom:12px}
+.agreebox .agree:last-child{margin-bottom:0}
+.agreeline{border:0;border-top:1px solid var(--line);margin:14px 0}
+.agree b{color:var(--navy)}
+.agree a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+
+.msg{display:none;padding:13px 16px;border-radius:4px;font-size:15px;font-weight:600;
+  margin-bottom:20px;line-height:1.65}
+.msg.on{display:block}
+.msg.err{background:#FBEBE9;color:#C0392B;border:1px solid #EFC3BE}
+.msg.ok{background:#E8F5EF;color:#1F7A5C;border:1px solid #BFE3D3}
+.ulink{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ── 마이페이지 ─────────────────────────────────────────────── */
+.mphead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.mpgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.mpitem{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  margin-bottom:12px;background:#fff;transition:.15s}
+.mpitem:hover{border-color:var(--navy)}
+.mpitem__t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.mpitem__t b{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.025em}
+.mpitem__t time{font-family:var(--mono);font-size:13px;color:var(--muted-2);margin-left:auto}
+.mpitem dl{display:grid;grid-template-columns:78px 1fr;gap:5px 12px;font-size:15px;margin:0}
+.mpitem dt{color:var(--muted-2);font-size:14px}
+.mpitem dd{margin:0;color:var(--muted)}
+
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;
+  padding:3px 11px;border-radius:12px;white-space:nowrap}
+.stat::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-new{background:var(--orange-050);color:#C25517}
+.s-contacted{background:#E9EEF8;color:#2B3E6B}
+.s-reviewing{background:#FBF3E3;color:#A8690F}
+.s-proposed{background:#EDE9F7;color:#5B3FA8}
+.s-executed{background:#E8F5EF;color:#1F7A5C}
+.s-rejected{background:#FBEBE9;color:#C0392B}
+.s-dropped{background:#F1F3F6;color:#6B7280}
+
+@media (max-width:900px){
+  .authwrap{grid-template-columns:1fr}
+  .authside{position:static}
+  .mpgrid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .mphead{align-items:flex-start}
+  .mphead .btn-row{width:100%}
+  .mphead .btn-row .btn{flex:1}
+  .mpitem dl{grid-template-columns:70px 1fr}
+}

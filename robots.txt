@@ -16,4 +16,12 @@ User-agent: Googlebot
 User-agent: Applebot
 Allow: /
 
+# 관리자·개인 영역은 수집하지 않습니다
+User-agent: *
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /mypage
+Disallow: /mypage.html
+Disallow: /api/
+
 Sitemap: https://hmknplauction.pages.dev/sitemap.xml

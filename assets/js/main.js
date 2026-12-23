@@ -55,25 +55,9 @@
     });
   }
 
-  /* ---- 상담 신청 폼 ---- */
-  var form = document.getElementById('consultForm');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var agree = form.querySelector('#agree');
-      var msg = document.getElementById('formMsg');
-      if (agree && !agree.checked) {
-        msg.textContent = '개인정보 수집·이용에 동의해 주세요.';
-        msg.style.color = '#C25517';
-        agree.focus();
-        return;
-      }
-      /* 실제 접수 연동 전 임시 안내입니다. 폼 전송 방식이 정해지면 이 부분을 교체하세요. */
-      msg.textContent = '상담 신청이 접수되었습니다. 영업일 기준 1일 이내에 연락드리겠습니다.';
-      msg.style.color = '#1C2A4F';
-      form.reset();
-    });
-  }
+  /* ---- 상담 신청 폼 ----
+     접수 처리는 assets/js/auth.js 가 맡습니다 (실제 서버로 전송).
+     예전 임시 안내용 처리는 중복 실행되어 입력값을 지우는 문제가 있어 제거했습니다. */
 
   /* ---- 현재 연도 ---- */
   document.querySelectorAll('[data-year]').forEach(function (el) {

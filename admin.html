@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>관리자 · HMK대부</title>
+<link rel="icon" href="/assets/img/hmk-mark.png">
+<style>
+/* =====================================================================
+   HMK대부 관리자 — 단일 파일 (CSS·JS 전부 인라인)
+   ===================================================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css');
+
+:root{
+  --paper:#F4F6F9; --white:#fff;
+  --navy:#1C2A4F; --navy-900:#0F1930; --navy-050:#EEF1F7;
+  --orange:#E76D27; --orange-700:#C25517; --orange-050:#FDF1E9;
+  --ink:#1B1F27; --muted:#5D6675; --muted-2:#7B8395;
+  --line:#DEE3EB; --line-2:#EDF0F5;
+  /* 차트 — 단일 색조 순차 램프 (크기가 클수록 진하게) */
+  --b1:#1C2A4F; --b2:#2B3E6B; --b3:#3A5488; --b4:#5B74A6; --b5:#8699C0; --b6:#B6C2DA;
+  /* 상태 — 계열색과 구분되는 별도 팔레트 */
+  --good:#1F7A5C; --good-bg:#E8F5EF;
+  --warn:#A8690F; --warn-bg:#FBF3E3;
+  --crit:#C0392B; --crit-bg:#FBEBE9;
+  --neutral:#6B7280; --neutral-bg:#F1F3F6;
+  --radius:6px;
+  --shadow:0 1px 2px rgba(16,25,48,.04),0 6px 20px rgba(16,25,48,.06);
+  --sans:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+h1,h2,h3,h4{margin:0;letter-spacing:-.03em;color:var(--navy);line-height:1.35}
+p{margin:0} ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ── 버튼·폼 ────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;
+  border-radius:var(--radius);border:1.5px solid transparent;font-weight:700;font-size:14.5px;
+  cursor:pointer;transition:.15s;letter-spacing:-.02em;white-space:nowrap}
+.btn--pri{background:var(--orange);color:#fff;border-color:var(--orange)}
+.btn--pri:hover{background:var(--orange-700);border-color:var(--orange-700)}
+.btn--navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn--navy:hover{background:var(--navy-900)}
+.btn--ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--navy)}
+.btn--sm{padding:6px 12px;font-size:13.5px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.in{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:5px;background:#fff;font-size:15px}
+.in:focus{border-color:var(--orange);outline:none}
+textarea.in{min-height:90px;resize:vertical;line-height:1.7}
+.lbl{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.fld{margin-bottom:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* ── 로그인 / 설치 ──────────────────────────────────────────── */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
+.gate__box{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;box-shadow:var(--shadow);padding:38px 34px}
+.gate__logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.gate__logo img{height:30px}
+.gate__logo b{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.04em}
+.gate__logo span{font-size:11px;color:var(--muted-2);letter-spacing:.14em;display:block;font-weight:500}
+.gate h2{font-size:21px;margin-bottom:6px}
+.gate p.sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.75}
+
+/* ── 레이아웃 ───────────────────────────────────────────────── */
+.app{display:none;min-height:100vh}
+.app.on{display:grid;grid-template-columns:232px 1fr}
+.side{background:var(--navy-900);color:#9FADC9;padding:22px 0;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;overflow-y:auto}
+.side__logo{display:flex;align-items:center;gap:9px;padding:0 22px 22px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+.side__logo img{height:26px}
+.side__logo b{color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.04em;display:block;line-height:1.2}
+.side__logo i{font-style:normal;font-size:10px;color:#7D8BA8;letter-spacing:.12em}
+.side nav{padding:0 12px;flex:1}
+.side__a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:5px;
+  font-size:14.5px;font-weight:600;color:#9FADC9;cursor:pointer;margin-bottom:2px;transition:.14s}
+.side__a:hover{background:rgba(255,255,255,.07);color:#fff}
+.side__a.on{background:var(--orange);color:#fff}
+.side__a em{font-style:normal;margin-left:auto;font-size:11.5px;font-weight:700;
+  background:rgba(255,255,255,.16);padding:1px 7px;border-radius:9px;min-width:20px;text-align:center}
+.side__a.on em{background:rgba(0,0,0,.2)}
+.side__ico{width:17px;height:17px;flex:none;opacity:.9}
+.side__foot{padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#7D8BA8}
+.side__foot b{color:#fff;display:block;font-size:14px;margin-bottom:2px}
+.side__out{margin-top:10px;color:#9FADC9;font-size:13px;cursor:pointer;text-decoration:underline;
+  text-underline-offset:3px;background:none;border:0;padding:0}
+.side__out:hover{color:#fff}
+
+.main{padding:0 0 60px;min-width:0}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:18px 30px;display:flex;
+  align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.top h1{font-size:21px;flex:none}
+.top__sub{font-size:13.5px;color:var(--muted-2);flex:none}
+.top__r{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.wrap{padding:26px 30px;max-width:1500px}
+.page{display:none} .page.on{display:block}
+
+/* ── 카드 ───────────────────────────────────────────────────── */
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 24px;box-shadow:var(--shadow)}
+.card__h{display:flex;align-items:baseline;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.card__h h3{font-size:16px;font-weight:800}
+.card__h span{font-size:12.5px;color:var(--muted-2)}
+.card__h .r{margin-left:auto}
+.grid{display:grid;gap:16px;align-items:start}
+.g6{grid-template-columns:repeat(6,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g21{grid-template-columns:2fr 1fr}
+.mt{margin-top:16px}
+
+/* ── 통계 타일 ──────────────────────────────────────────────── */
+.tile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:17px 18px;box-shadow:var(--shadow)}
+.tile dt{font-size:12.5px;color:var(--muted-2);font-weight:600;letter-spacing:-.01em;margin-bottom:7px;
+  display:flex;align-items:center;gap:5px}
+.tile dd{margin:0;font-size:27px;font-weight:800;color:var(--navy);letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;line-height:1.15}
+.tile dd small{font-size:14px;font-weight:700;margin-left:2px;color:var(--muted)}
+.tile .delta{font-size:12.5px;font-weight:700;margin-top:5px;display:inline-flex;align-items:center;gap:3px}
+.tile .delta.up{color:var(--good)} .tile .delta.dn{color:var(--crit)} .tile .delta.fl{color:var(--muted-2)}
+.tile--alert{border-color:#F0C9A0;background:var(--orange-050)}
+.tile--alert dd{color:var(--orange-700)}
+.tile--crit{border-color:#EFC3BE;background:var(--crit-bg)}
+.tile--crit dd{color:var(--crit)}
+
+/* ── 퍼널 ───────────────────────────────────────────────────── */
+.fun{display:grid;gap:7px}
+.fun__r{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.fun__k{font-size:13.5px;font-weight:700;color:var(--navy);text-align:right}
+.fun__b{position:relative;height:38px;background:var(--line-2);border-radius:4px;overflow:hidden}
+.fun__f{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 12px;
+  transition:width .6s cubic-bezier(.2,.7,.3,1);min-width:3px}
+.fun__v{font-size:13.5px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fun__v.out{color:var(--navy);position:absolute;left:auto;margin-left:10px}
+.fun__p{font-size:12.5px;color:var(--muted-2);font-weight:600;margin-left:8px;font-variant-numeric:tabular-nums}
+
+/* ── 막대 목록 ──────────────────────────────────────────────── */
+.bars{display:grid;gap:9px}
+.bar__r{display:grid;grid-template-columns:116px 1fr 58px;gap:11px;align-items:center}
+.bar__k{font-size:13.5px;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar__t{height:19px;background:var(--line-2);border-radius:3px;overflow:hidden;position:relative}
+.bar__f{height:100%;background:var(--b3);border-radius:3px;transition:width .5s ease;min-width:2px}
+.bar__v{font-size:13px;font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.bar__r:hover .bar__f{background:var(--orange)}
+
+/* ── 일별 추이 (SVG) ────────────────────────────────────────── */
+.trend{position:relative}
+.trend svg{width:100%;height:232px;display:block;overflow:visible}
+.trend rect.b{fill:var(--b4);transition:fill .12s}
+.trend rect.b:hover{fill:var(--orange)}
+.trend rect.hit{fill:transparent;cursor:pointer}
+.trend .gl{stroke:var(--line-2);stroke-width:1}
+.trend .ax{font-size:10.5px;fill:var(--muted-2);font-variant-numeric:tabular-nums}
+.tip{position:absolute;background:var(--navy-900);color:#fff;font-size:12.5px;padding:7px 11px;
+  border-radius:5px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap;
+  z-index:30;font-variant-numeric:tabular-nums;line-height:1.5}
+.tip b{color:#F3AF79}
+
+/* ── 표 ─────────────────────────────────────────────────────── */
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--navy-050);color:var(--navy);font-weight:700;font-size:13px;text-align:left;
+  padding:11px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody td{padding:11px 13px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--navy-050)}
+td.c,th.c{text-align:center} td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.nowrap{white-space:nowrap}
+.ell{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── 상태 칩 ────────────────────────────────────────────────── */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+  padding:3px 9px;border-radius:11px;white-space:nowrap;letter-spacing:-.01em}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.c-new{background:var(--orange-050);color:var(--orange-700)}
+.c-contacted{background:#E9EEF8;color:#2B3E6B}
+.c-reviewing{background:var(--warn-bg);color:var(--warn)}
+.c-proposed{background:#EDE9F7;color:#5B3FA8}
+.c-executed{background:var(--good-bg);color:var(--good)}
+.c-rejected{background:var(--crit-bg);color:var(--crit)}
+.c-dropped,.c-neutral{background:var(--neutral-bg);color:var(--neutral)}
+
+/* ── 서랍 (상세) ────────────────────────────────────────────── */
+.dim{position:fixed;inset:0;background:rgba(15,25,48,.42);z-index:60;opacity:0;visibility:hidden;transition:.2s}
+.dim.on{opacity:1;visibility:visible}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:70;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.7,.3,1);overflow-y:auto;
+  box-shadow:-10px 0 40px rgba(15,25,48,.16)}
+.drw.on{transform:none}
+.drw__h{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  gap:12px;position:sticky;top:0;background:#fff;z-index:2}
+.drw__h h3{font-size:17px;flex:1}
+.drw__x{width:36px;height:36px;border:1px solid var(--line);border-radius:5px;background:#fff;
+  font-size:19px;line-height:1;cursor:pointer;color:var(--navy);flex:none}
+.drw__b{padding:22px 24px 40px}
+.dl{display:grid;grid-template-columns:96px 1fr;gap:9px 14px;font-size:14px;margin-bottom:22px;
+  padding-bottom:20px;border-bottom:1px solid var(--line-2)}
+.dl dt{color:var(--muted-2);font-weight:600;font-size:13px}
+.dl dd{margin:0;color:var(--ink);word-break:break-all}
+
+/* ── 기타 ───────────────────────────────────────────────────── */
+.msg{padding:11px 14px;border-radius:5px;font-size:14px;font-weight:600;margin-bottom:16px;display:none}
+.msg.on{display:block}
+.msg.err{background:var(--crit-bg);color:var(--crit)}
+.msg.ok{background:var(--good-bg);color:var(--good)}
+.empty{padding:46px 20px;text-align:center;color:var(--muted-2);font-size:14.5px}
+.load{padding:46px;text-align:center;color:var(--muted-2);font-size:14px}
+.filt{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filt .in{width:auto;min-width:150px;padding:8px 11px;font-size:14px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg button{padding:8px 14px;background:none;border:0;font-size:13.5px;font-weight:600;
+  color:var(--muted);cursor:pointer;border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--navy);color:#fff}
+.note{font-size:12.5px;color:var(--muted-2);line-height:1.7;margin-top:12px}
+.pg{display:flex;gap:7px;justify-content:center;align-items:center;margin-top:18px;font-size:13.5px;color:var(--muted)}
+
+@media (max-width:1180px){ .g6{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(2,1fr)}
+  .g21,.g3{grid-template-columns:1fr} }
+@media (max-width:820px){
+  .app.on{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px;align-items:center}
+  .side__logo{border:0;margin:0;padding:0 12px 0 8px}
+  .side nav{display:flex;gap:4px;overflow-x:auto;padding:0;width:100%;margin-top:10px}
+  .side__a{white-space:nowrap;margin:0}
+  .side__foot{border:0;padding:0 8px;margin-left:auto}
+  .side__foot b{display:inline;margin-right:8px}
+  .top,.wrap{padding-left:16px;padding-right:16px}
+  .g6,.g4,.g2{grid-template-columns:1fr 1fr}
+  .tile dd{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ 설치 / 로그인 ══════════════ -->
+<div class="gate" id="gate" style="display:none">
+  <div class="gate__box">
+    <div class="gate__logo">
+      <img src="/assets/img/hmk-mark.png" alt="">
+      <div><b>HMK대부 관리자</b><span>HMKMNL LENDING ADMIN</span></div>
+    </div>
+
+    <!-- 최초 설치 -->
+    <form id="setupForm" style="display:none">
+      <h2>최초 관리자 계정 만들기</h2>
+      <p class="sub">아직 관리자 계정이 없습니다. Cloudflare Pages 환경변수에 설정한
+        <b>ADMIN_SETUP_KEY</b> 값을 입력해 첫 계정을 만들어 주세요. 이 화면은 한 번만 나타납니다.</p>
+      <div class="msg err" id="setupMsg"></div>
+      <div class="fld"><label class="lbl" for="sKey">설치 열쇠 (ADMIN_SETUP_KEY)</label>
+        <input class="in" type="password" id="sKey" required autocomplete="off"></div>
+      <div class="fld"><label class="lbl" for="sName">이름</label>
+        <input class="in" type="text" id="sName" placeholder="홍길동" required></div>
+      <div class="fld"><label class="lbl" for="sEmail">이메일</label>
+        <input class="in" type="email" id="sEmail" required autocomplete="username"></div>
+      <div class="fld"><label class="lbl" for="sPw">비밀번호 (10자 이상)</label>
+        <input class="in" type="password" id="sPw" required minlength="10" autocomplete="new-password"></div>
+      <button class="btn btn--pri" type="submit" style="width:100%">관리자 계정 만들기</button>
+    </form>
+
+    <!-- 로그인 -->
+    <form id="loginForm" style="display:none">
+      <h2>관리자 로그인</h2>
+      <p class="sub">등록된 관리자만 접근할 수 있습니다.</p>
+      <div class="msg err" id="loginMsg"></div>
+      <div class="fld"><label class="lbl" for="lEmail">이메일</label>
+        <input class="in" type="email" id="lEmail" required autocomplete="username"></div>
+      <div class="fld"><label class="lbl" for="lPw">비밀번호</label>
+        <input class="in" type="password" id="lPw" required autocomplete="current-password"></div>
+      <button class="btn btn--navy" type="submit" style="width:100%">로그인</button>
+      <p class="note" style="text-align:center">
+        <a href="/" style="color:var(--muted);text-decoration:underline;text-underline-offset:3px">홈페이지로 돌아가기</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════ 본 화면 ══════════════ -->
+<div class="app" id="app">
+  <aside class="side">
+    <div class="side__logo">
+      <img src="/assets/img/hmk-mark.png" alt="">
+      <div><b>HMK대부</b><i>ADMIN</i></div>
+    </div>
+    <nav id="nav">
+      <div class="side__a on" data-pg="dash">대시보드</div>
+      <div class="side__a" data-pg="consult">상담 관리<em id="badgeC">0</em></div>
+      <div class="side__a" data-pg="member">회원 관리<em id="badgeM">0</em></div>
+      <div class="side__a" data-pg="deal">딜 파이프라인</div>
+      <div class="side__a" data-pg="notice">공지사항</div>
+      <div class="side__a" data-pg="setting">설정 · 기록</div>
+    </nav>
+    <div class="side__foot">
+      <b id="whoName">—</b>
+      <span id="whoRole"></span>
+      <button class="side__out" id="logout">로그아웃</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1 id="pgTitle">대시보드</h1>
+      <span class="top__sub" id="pgSub"></span>
+      <div class="top__r">
+        <div class="seg" id="rangeSeg">
+          <button data-d="7">7일</button>
+          <button data-d="30" class="on">30일</button>
+          <button data-d="90">90일</button>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">사이트 보기</a>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ───────── 대시보드 ───────── -->
+      <section class="page on" id="pg-dash">
+        <div id="dashBody"><div class="load">불러오는 중…</div></div>
+      </section>
+
+      <!-- ───────── 상담 관리 ───────── -->
+      <section class="page" id="pg-consult">
+        <div class="filt">
+          <div class="seg" id="cStatus">
+            <button data-s="all" class="on">전체</button>
+            <button data-s="new">신규</button>
+            <button data-s="contacted">연락완료</button>
+            <button data-s="reviewing">검토중</button>
+            <button data-s="proposed">조건제시</button>
+            <button data-s="executed">실행</button>
+            <button data-s="rejected">부결</button>
+          </div>
+          <input class="in" id="cQ" placeholder="성함·연락처·사건번호 검색">
+          <button class="btn btn--ghost btn--sm" id="cSearch">검색</button>
+          <a class="btn btn--ghost btn--sm" href="/api/admin/export?type=consults" style="margin-left:auto">CSV 내려받기</a>
+        </div>
+        <div class="tblw"><table>
+          <thead><tr>
+            <th class="c">번호</th><th>접수일시</th><th>성함</th><th>연락처</th><th>문의유형</th>
+            <th>사건번호</th><th>유입</th><th class="c">상태</th><th class="c">담당</th><th class="c">관리</th>
+          </tr></thead>
+          <tbody id="cBody"><tr><td colspan="10" class="load">불러오는 중…</td></tr></tbody>
+        </table></div>
+        <div class="pg" id="cPage"></div>
+      </section>
+
+      <!-- ───────── 회원 관리 ───────── -->
+      <section class="page" id="pg-member">
+        <div class="filt">
+          <input class="in" id="mQ" placeholder="성함·이메일·연락처·법인명 검색">
+          <button class="btn btn--ghost btn--sm" id="mSearch">검색</button>
+          <a class="btn btn--ghost btn--sm" href="/api/admin/export?type=members" style="margin-left:auto">CSV 내려받기</a>
+        </div>
+        <div class="tblw"><table>
+          <thead><tr>
+            <th class="c">번호</th><th>가입일</th><th>성함</th><th>이메일</th><th>연락처</th>
+            <th class="c">유형</th><th>관심분야</th><th>유입</th><th class="c">상태</th><th class="c">관리</th>
+          </tr></thead>
+          <tbody id="mBody"><tr><td colspan="10" class="load">불러오는 중…</td></tr></tbody>
+        </table></div>
+        <div class="pg" id="mPage"></div>
+      </section>
+
+      <!-- ───────── 딜 파이프라인 ───────── -->
+      <section class="page" id="pg-deal">
+        <div class="filt">
+          <div class="seg" id="dStage">
+            <button data-s="all" class="on">전체</button>
+            <button data-s="review">검토</button>
+            <button data-s="analysis">권리분석</button>
+            <button data-s="approved">승인</button>
+            <button data-s="executed">실행</button>
+            <button data-s="repaid">상환완료</button>
+            <button data-s="rejected">부결</button>
+          </div>
+          <button class="btn btn--pri btn--sm" id="dNew">물건 등록</button>
+          <a class="btn btn--ghost btn--sm" href="/api/admin/export?type=deals" style="margin-left:auto">CSV 내려받기</a>
+        </div>
+        <div class="tblw"><table>
+          <thead><tr>
+            <th class="c">번호</th><th>물건명</th><th class="c">채널</th><th>사건번호</th>
+            <th class="r">감정가</th><th class="r">매입가</th><th class="r">실행금액</th>
+            <th class="r">LTV</th><th class="r">이자율</th><th>만기</th><th class="c">단계</th><th class="c">관리</th>
+          </tr></thead>
+          <tbody id="dBody"><tr><td colspan="12" class="load">불러오는 중…</td></tr></tbody>
+        </table></div>
+        <p class="note">LTV = 실행금액 ÷ 감정가. 감정가와 실행금액이 모두 입력된 물건만 표시됩니다.</p>
+      </section>
+
+      <!-- ───────── 공지사항 ───────── -->
+      <section class="page" id="pg-notice">
+        <div class="grid g21">
+          <div>
+            <div class="tblw"><table>
+              <thead><tr><th class="c">번호</th><th>게시일</th><th class="c">분류</th><th>제목</th><th class="c">공개</th><th class="c">관리</th></tr></thead>
+              <tbody id="nBody"><tr><td colspan="6" class="load">불러오는 중…</td></tr></tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <div class="card__h"><h3>새 공지 작성</h3></div>
+            <div class="msg" id="nMsg"></div>
+            <form id="nForm">
+              <div class="row2">
+                <div class="fld"><label class="lbl" for="nCat">분류</label>
+                  <select class="in" id="nCat"><option>공지</option><option>중요</option></select></div>
+                <div class="fld"><label class="lbl" for="nDate">게시일</label>
+                  <input class="in" type="date" id="nDate"></div>
+              </div>
+              <div class="fld"><label class="lbl" for="nTitle">제목</label>
+                <input class="in" id="nTitle" required></div>
+              <div class="fld"><label class="lbl" for="nBody">내용</label>
+                <textarea class="in" id="nBody"></textarea></div>
+              <button class="btn btn--pri" type="submit" style="width:100%">등록</button>
+            </form>
+            <p class="note">여기에 등록한 공지는 홈페이지 공지사항 페이지에 자동으로 표시됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── 설정 · 기록 ───────── -->
+      <section class="page" id="pg-setting">
+        <div class="grid g2">
+          <div class="card">
+            <div class="card__h"><h3>관리자 계정</h3><span>최고관리자만 추가할 수 있습니다</span></div>
+            <div class="tblw" style="border:0"><table>
+              <thead><tr><th>이름</th><th>이메일</th><th class="c">권한</th><th>최근 로그인</th></tr></thead>
+              <tbody id="aBody"><tr><td colspan="4" class="load">불러오는 중…</td></tr></tbody>
+            </table></div>
+            <div class="msg" id="aMsg" style="margin-top:16px"></div>
+            <form id="aForm" class="mt">
+              <div class="row2">
+                <div class="fld"><label class="lbl" for="aName">이름</label><input class="in" id="aName" required></div>
+                <div class="fld"><label class="lbl" for="aRole">권한</label>
+                  <select class="in" id="aRole"><option value="staff">담당자</option><option value="manager">관리자</option></select></div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label class="lbl" for="aEmail">이메일</label><input class="in" type="email" id="aEmail" required></div>
+                <div class="fld"><label class="lbl" for="aPw">비밀번호 (10자 이상)</label>
+                  <input class="in" type="password" id="aPw" required minlength="10" autocomplete="new-password"></div>
+              </div>
+              <button class="btn btn--navy" type="submit">계정 추가</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__h"><h3>활동 기록</h3><span>최근 100건</span></div>
+            <div class="tblw" style="border:0;max-height:520px;overflow-y:auto"><table>
+              <thead><tr><th>일시</th><th>담당자</th><th>작업</th><th>대상</th></tr></thead>
+              <tbody id="lBody"><tr><td colspan="4" class="load">불러오는 중…</td></tr></tbody>
+            </table></div>
+            <p class="note">대부업 내부통제 자료로 쓸 수 있도록 관리자의 주요 작업을 모두 기록합니다.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- 서랍 -->
+<div class="dim" id="dim"></div>
+<aside class="drw" id="drw">
+  <div class="drw__h"><h3 id="drwT">상세</h3><button class="drw__x" id="drwX" aria-label="닫기">&times;</button></div>
+  <div class="drw__b" id="drwB"></div>
+</aside>
+<div class="tip" id="tip"></div>
+
+<script>
+/* =====================================================================
+   HMK대부 관리자 스크립트
+   ===================================================================== */
+(function () {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ── 통신 ──────────────────────────────────────────────────── */
+async function api(path, opts) {
+  const o = Object.assign({ headers: { 'content-type': 'application/json' }, credentials: 'same-origin' }, opts || {});
+  if (o.body && typeof o.body !== 'string') o.body = JSON.stringify(o.body);
+  const res = await fetch('/api' + path, o);
+  let d = {};
+  try { d = await res.json(); } catch { d = { ok: false, message: '서버 응답을 읽지 못했습니다.' }; }
+  if (res.status === 401 && !path.includes('login') && !path.includes('status')) { location.reload(); return d; }
+  return d;
+}
+function say(el, text, kind) {
+  const n = $(el); if (!n) return;
+  n.textContent = text; n.className = 'msg on ' + (kind || 'err');
+  if (kind === 'ok') setTimeout(() => { n.className = 'msg'; }, 3200);
+}
+
+/* ── 표기 ──────────────────────────────────────────────────── */
+const nf = n => (n == null ? '-' : Number(n).toLocaleString('ko-KR'));
+function won(n) {                                   // 원 → 억/만원
+  if (n == null || n === 0) return '-';
+  const a = Math.abs(n);
+  if (a >= 1e8) { const v = n / 1e8; return (Math.round(v * 100) / 100).toLocaleString('ko-KR') + '억'; }
+  if (a >= 1e4) return Math.round(n / 1e4).toLocaleString('ko-KR') + '만';
+  return nf(n);
+}
+function dt(s, withTime) {
+  if (!s) return '-';
+  const d = new Date(String(s).replace(' ', 'T') + (String(s).includes('Z') ? '' : 'Z'));
+  if (isNaN(d)) return esc(s);
+  const k = new Date(d.getTime() + 9 * 3600000);
+  const p = n => String(n).padStart(2, '0');
+  const base = `${k.getUTCFullYear()}.${p(k.getUTCMonth() + 1)}.${p(k.getUTCDate())}`;
+  return withTime ? `${base} ${p(k.getUTCHours())}:${p(k.getUTCMinutes())}` : base;
+}
+const dOnly = s => (s ? String(s).slice(0, 10).replace(/-/g, '.') : '-');
+
+const ST = {
+  new: ['신규', 'c-new'], contacted: ['연락완료', 'c-contacted'], reviewing: ['검토중', 'c-reviewing'],
+  proposed: ['조건제시', 'c-proposed'], executed: ['실행', 'c-executed'],
+  rejected: ['부결', 'c-rejected'], dropped: ['중단', 'c-dropped'],
+};
+const DST = {
+  review: ['검토', 'c-new'], analysis: ['권리분석', 'c-contacted'], approved: ['승인', 'c-proposed'],
+  executed: ['실행', 'c-executed'], repaid: ['상환완료', 'c-neutral'], rejected: ['부결', 'c-rejected'],
+};
+const CH = { auction: '경매', onbid: '공매', npl: 'NPL', direct: '직접' };
+const SRC = { naver: '네이버', google: '구글', daum: '다음·카카오', bing: '빙', ai: 'AI 검색',
+  direct: '직접 유입', referral: '외부 링크', group: '그룹사', ad: '광고', etc: '기타' };
+const RJ = { collateral: '담보 부족', rights: '권리 하자', repayment: '상환능력 부족',
+  withdraw: '고객 철회', etc: '기타', 미기재: '미기재' };
+const MT = { individual: '개인', corporate: '법인' };
+const EXP = { none: '경험 없음', under1: '1년 미만', '1to3': '1~3년', over3: '3년 이상' };
+const chip = (map, k) => { const v = map[k] || [k, 'c-neutral']; return `<span class="chip ${v[1]}">${esc(v[0])}</span>`; };
+
+/* ── 차트 ──────────────────────────────────────────────────── */
+const RAMP = ['var(--b1)', 'var(--b2)', 'var(--b3)', 'var(--b4)', 'var(--b5)', 'var(--b6)'];
+
+/** 전환 퍼널 — 단일 색조, 큰 단계일수록 진하게. 값과 전환율을 직접 라벨로 표기 */
+function funnel(steps) {
+  const max = Math.max(...steps.map(s => s.v), 1);
+  return `<div class="fun">` + steps.map((s, i) => {
+    const pct = (s.v / max) * 100;
+    const prev = i > 0 ? steps[i - 1].v : null;
+    const conv = prev ? (prev > 0 ? Math.round((s.v / prev) * 1000) / 10 : 0) : null;
+    const inside = pct > 22;
+    return `<div class="fun__r">
+      <div class="fun__k">${esc(s.k)}</div>
+      <div class="fun__b">
+        <div class="fun__f" style="width:${pct}%;background:${RAMP[Math.min(i, 5)]}">
+          ${inside ? `<span class="fun__v">${nf(s.v)}${s.unit || ''}</span>` : ''}
+        </div>
+        ${!inside ? `<span class="fun__v out" style="position:absolute;top:50%;left:${pct}%;transform:translateY(-50%)">${nf(s.v)}${s.unit || ''}</span>` : ''}
+        ${conv !== null ? `<span class="fun__p" style="position:absolute;right:11px;top:50%;transform:translateY(-50%)">전 단계 대비 ${conv}%</span>` : ''}
+      </div></div>`;
+  }).join('') + `</div>`;
+}
+
+/** 순위 막대 — 단일 색조. 값은 항상 직접 라벨 */
+function bars(items, label, unit) {
+  if (!items || !items.length) return `<div class="empty">아직 기록된 자료가 없습니다.</div>`;
+  const max = Math.max(...items.map(i => i.c), 1);
+  return `<div class="bars">` + items.slice(0, 8).map(i => `
+    <div class="bar__r" title="${esc(label ? (label[i.k] || i.k) : i.k)} ${nf(i.c)}${unit || ''}">
+      <div class="bar__k">${esc(label ? (label[i.k] || i.k) : i.k)}</div>
+      <div class="bar__t"><div class="bar__f" style="width:${(i.c / max) * 100}%"></div></div>
+      <div class="bar__v">${nf(i.c)}${unit || ''}</div>
+    </div>`).join('') + `</div>`;
+}
+
+/** 일별 추이 — 단일 계열 막대. 축 라벨 + 호버 툴팁 */
+function trend(daily, from, to) {
+  const map = {}; (daily || []).forEach(d => { map[d.d] = d.c; });
+  const days = [];
+  for (let d = new Date(from + 'T00:00:00Z'); d <= new Date(to + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) {
+    const k = d.toISOString().slice(0, 10);
+    days.push({ d: k, c: map[k] || 0 });
+  }
+  if (!days.length) return `<div class="empty">자료가 없습니다.</div>`;
+  const max = Math.max(...days.map(x => x.c), 1);
+  const W = 1000, H = 150, PB = 22, PL = 26;
+  const bw = (W - PL) / days.length;
+  const gw = Math.max(bw - 2, 1.5);                         // 막대 사이 2px 간격
+  const y = v => (H - PB) - (v / max) * (H - PB - 6);
+
+  const grid = [0, 0.5, 1].map(r => {
+    const v = Math.round(max * r), yy = y(v);
+    return `<line class="gl" x1="${PL}" y1="${yy}" x2="${W}" y2="${yy}"/>
+            <text class="ax" x="${PL - 6}" y="${yy + 3.5}" text-anchor="end">${v}</text>`;
+  }).join('');
+
+  const rects = days.map((x, i) => {
+    const bx = PL + i * bw, h = Math.max((H - PB) - y(x.c), x.c > 0 ? 2 : 0);
+    return `<rect class="b" x="${bx}" y="${y(x.c)}" width="${gw}" height="${h}" rx="${Math.min(2, gw / 2)}"/>
+            <rect class="hit" x="${bx}" y="0" width="${bw}" height="${H - PB}"
+                  data-d="${x.d}" data-c="${x.c}"/>`;
+  }).join('');
+
+  const every = Math.ceil(days.length / 7);
+  const ticks = days.map((x, i) => (i % every === 0 || i === days.length - 1)
+    ? `<text class="ax" x="${PL + i * bw + gw / 2}" y="${H - 6}" text-anchor="middle">${x.d.slice(5).replace('-', '/')}</text>` : '').join('');
+
+  return `<div class="trend"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"
+    role="img" aria-label="일자별 상담 신청 건수 추이">${grid}${rects}${ticks}</svg></div>`;
+}
+
+/* 추이 그래프 툴팁 */
+const tip = $('#tip');
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('.trend rect.hit'); if (!t) return;
+  tip.innerHTML = `${t.dataset.d.slice(5).replace('-', '월 ')}일<br><b>상담 ${t.dataset.c}건</b>`;
+  tip.style.opacity = '1';
+});
+document.addEventListener('mousemove', e => {
+  if (tip.style.opacity !== '1') return;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 150) + 'px';
+  tip.style.top = (e.clientY - 48) + 'px';
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('.trend rect.hit')) tip.style.opacity = '0';
+});
+
+/* ── 상태 ──────────────────────────────────────────────────── */
+let ME = null, DAYS = 30;
+const Pstate = { c: { status: 'all', q: '', off: 0 }, m: { q: '', off: 0 }, d: { stage: 'all' } };
+const PAGE = 50;
+
+/* ── 대시보드 ──────────────────────────────────────────────── */
+async function loadDash() {
+  const d = await api('/admin/kpi?days=' + DAYS);
+  if (!d.ok) { $('#dashBody').innerHTML = `<div class="empty">${esc(d.message || '불러오지 못했습니다.')}</div>`; return; }
+  const s = d.summary, dl = d.deal;
+  $('#badgeC').textContent = s.pending;
+  $('#badgeM').textContent = s.memberAll;
+  $('#pgSub').textContent = `${d.range.from.replace(/-/g, '.')} ~ ${d.range.to.replace(/-/g, '.')}`;
+
+  const diff = s.consult - s.consultPrev;
+  const rate = s.consultPrev > 0 ? Math.round((diff / s.consultPrev) * 1000) / 10 : null;
+  const delta = rate === null
+    ? `<span class="delta fl">직전 기간 자료 없음</span>`
+    : `<span class="delta ${diff > 0 ? 'up' : diff < 0 ? 'dn' : 'fl'}">${diff > 0 ? '▲' : diff < 0 ? '▼' : '—'} ${Math.abs(rate)}% (직전 ${DAYS}일 대비)</span>`;
+
+  const cvr = s.visitors > 0 ? Math.round((d.funnel.inquiry / s.visitors) * 10000) / 100 : null;
+
+  $('#dashBody').innerHTML = `
+    <div class="grid g6">
+      <div class="tile"><dt>오늘 상담</dt><dd>${nf(s.consultToday)}<small>건</small></dd></div>
+      <div class="tile"><dt>기간 상담</dt><dd>${nf(s.consult)}<small>건</small></dd>${delta}</div>
+      <div class="tile ${s.unanswered > 0 ? 'tile--alert' : ''}"><dt>미응답</dt>
+        <dd>${nf(s.unanswered)}<small>건</small></dd>
+        <span class="delta fl">처리 대기 ${nf(s.pending)}건</span></div>
+      <div class="tile"><dt>평균 1차 응답</dt>
+        <dd>${s.avgReplyHours === null ? '—' : s.avgReplyHours + '<small>시간</small>'}</dd></div>
+      <div class="tile"><dt>활성 회원</dt><dd>${nf(s.memberAll)}<small>명</small></dd>
+        <span class="delta fl">기간 신규 ${nf(s.member)}명</span></div>
+      <div class="tile"><dt>방문자</dt><dd>${nf(s.visitors)}<small>명</small></dd>
+        <span class="delta fl">${cvr === null ? '유입 집계 전' : '상담 전환 ' + cvr + '%'}</span></div>
+    </div>
+
+    <div class="grid g21 mt">
+      <div class="card">
+        <div class="card__h"><h3>일자별 상담 신청</h3><span>최근 ${DAYS}일 · 막대에 마우스를 올리면 건수가 보입니다</span></div>
+        ${trend(d.daily, d.range.from, d.range.to)}
+      </div>
+      <div class="card">
+        <div class="card__h"><h3>전환 퍼널</h3><span>방문 → 실행</span></div>
+        ${funnel([
+          { k: '방문자', v: d.funnel.visitor, unit: '명' },
+          { k: '상담 신청', v: d.funnel.inquiry, unit: '건' },
+          { k: '연락 완료', v: d.funnel.contacted, unit: '건' },
+          { k: '검토 진행', v: d.funnel.reviewing, unit: '건' },
+          { k: '조건 제시', v: d.funnel.proposed, unit: '건' },
+          { k: '실행', v: d.funnel.executed, unit: '건' },
+        ])}
+        <p class="note">방문자는 익명 식별자 기준이며, 쿠키를 지우면 새 방문자로 집계됩니다.</p>
+      </div>
+    </div>
+
+    <div class="grid g3 mt">
+      <div class="card"><div class="card__h"><h3>문의 유형</h3><span>건수</span></div>${bars(d.byType, null, '건')}</div>
+      <div class="card"><div class="card__h"><h3>유입 경로</h3><span>상담 기준</span></div>${bars(d.bySource, SRC, '건')}</div>
+      <div class="card"><div class="card__h"><h3>많이 본 페이지</h3><span>조회수</span></div>${bars(d.topPages, null, '회')}</div>
+    </div>
+
+    <div class="grid g4 mt">
+      <div class="tile"><dt>실행 잔액</dt><dd>${won(dl.balance)}<small>원</small></dd>
+        <span class="delta fl">실행 중 ${nf(dl.count)}건</span></div>
+      <div class="tile"><dt>기간 실행</dt><dd>${won(dl.executedAmount)}<small>원</small></dd>
+        <span class="delta fl">${nf(dl.executedCount)}건</span></div>
+      <div class="tile"><dt>평균 LTV · 이자율</dt>
+        <dd>${dl.avgLtv === null ? '—' : dl.avgLtv + '<small>%</small>'}</dd>
+        <span class="delta fl">평균 이자율 ${dl.avgRate === null ? '—' : '연 ' + dl.avgRate + '%'}</span></div>
+      <div class="tile ${dl.overdueCount > 0 ? 'tile--crit' : ''}"><dt>연체</dt>
+        <dd>${nf(dl.overdueCount)}<small>건</small></dd>
+        <span class="delta fl">${won(dl.overdueAmount)}원</span></div>
+    </div>
+
+    <div class="grid g3 mt">
+      <div class="card"><div class="card__h"><h3>딜 단계</h3><span>전체 기간</span></div>
+        ${bars((d.deal.stage || []).map(x => ({ k: (DST[x.k] || [x.k])[0], c: x.c })), null, '건')}</div>
+      <div class="card"><div class="card__h"><h3>물건 채널</h3><span>전체 기간</span></div>
+        ${bars((d.deal.channel || []).map(x => ({ k: CH[x.k] || x.k, c: x.c })), null, '건')}</div>
+      <div class="card"><div class="card__h"><h3>부결 사유</h3><span>원인 분석</span></div>
+        ${bars(d.deal.reject, RJ, '건')}</div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <div class="card__h"><h3>만기 임박</h3><span>30일 이내</span>
+          <span class="r">${dl.maturing.length ? `<span class="chip c-reviewing">확인 필요 ${dl.maturing.length}건</span>` : ''}</span></div>
+        ${dl.maturing.length ? `<div class="tblw" style="border:0"><table>
+          <thead><tr><th>물건명</th><th>만기일</th><th class="r">실행금액</th></tr></thead>
+          <tbody>${dl.maturing.map(m => `<tr><td class="ell">${esc(m.title)}</td>
+            <td class="nowrap">${dOnly(m.maturity_at)}</td><td class="r">${won(m.loan_amount)}</td></tr>`).join('')}
+          </tbody></table></div>` : `<div class="empty">30일 이내 만기 예정 물건이 없습니다.</div>`}
+      </div>
+      <div class="card">
+        <div class="card__h"><h3>최근 상담</h3><span class="r"><button class="btn btn--ghost btn--sm" data-go="consult">전체 보기</button></span></div>
+        ${d.recent.length ? `<div class="tblw" style="border:0"><table>
+          <thead><tr><th>접수</th><th>성함</th><th>유형</th><th class="c">상태</th></tr></thead>
+          <tbody>${d.recent.map(r => `<tr data-cid="${r.id}" style="cursor:pointer">
+            <td class="nowrap">${dt(r.created_at, true)}</td><td>${esc(r.name)}</td>
+            <td class="ell">${esc(r.type)}</td><td class="c">${chip(ST, r.status)}</td></tr>`).join('')}
+          </tbody></table></div>` : `<div class="empty">아직 접수된 상담이 없습니다.</div>`}
+      </div>
+    </div>`;
+}
+
+/* ── 상담 관리 ─────────────────────────────────────────────── */
+async function loadConsults() {
+  const p = Pstate.c;
+  const d = await api(`/admin/consults?status=${p.status}&q=${encodeURIComponent(p.q)}&limit=${PAGE}&offset=${p.off}`);
+  const tb = $('#cBody');
+  if (!d.ok) { tb.innerHTML = `<tr><td colspan="10" class="empty">${esc(d.message)}</td></tr>`; return; }
+  if (!d.items.length) { tb.innerHTML = `<tr><td colspan="10" class="empty">조건에 맞는 상담이 없습니다.</td></tr>`; $('#cPage').innerHTML = ''; return; }
+  tb.innerHTML = d.items.map(r => `<tr>
+    <td class="c num">${r.id}</td>
+    <td class="nowrap">${dt(r.created_at, true)}</td>
+    <td><b>${esc(r.name)}</b></td>
+    <td class="nowrap">${esc(r.phone)}</td>
+    <td class="ell">${esc(r.type)}</td>
+    <td class="nowrap">${esc(r.case_no || '-')}</td>
+    <td>${esc(SRC[r.source] || r.source || '-')}</td>
+    <td class="c">${chip(ST, r.status)}</td>
+    <td class="c">${esc(r.assignee || '-')}</td>
+    <td class="c"><button class="btn btn--ghost btn--sm" data-cid="${r.id}">상세</button></td>
+  </tr>`).join('');
+  pager('#cPage', d.total, p, loadConsults);
+}
+
+function pager(sel, total, p, reload) {
+  const pages = Math.ceil(total / PAGE);
+  if (pages <= 1) { $(sel).innerHTML = `<span>전체 ${nf(total)}건</span>`; return; }
+  const cur = Math.floor(p.off / PAGE) + 1;
+  $(sel).innerHTML = `
+    <button class="btn btn--ghost btn--sm" ${cur === 1 ? 'disabled' : ''} data-mv="-1">이전</button>
+    <span>${cur} / ${pages} 쪽 · 전체 ${nf(total)}건</span>
+    <button class="btn btn--ghost btn--sm" ${cur === pages ? 'disabled' : ''} data-mv="1">다음</button>`;
+  $$(sel + ' [data-mv]').forEach(b => b.onclick = () => {
+    p.off = Math.max(0, p.off + Number(b.dataset.mv) * PAGE); reload();
+  });
+}
+
+async function openConsult(id) {
+  const d = await api(`/admin/consults?limit=200&offset=0&status=all&q=`);
+  const r = (d.items || []).find(x => x.id === id);
+  if (!r) return;
+  $('#drwT').textContent = `상담 #${r.id} · ${r.name}`;
+  $('#drwB').innerHTML = `
+    <dl class="dl">
+      <dt>접수일시</dt><dd>${dt(r.created_at, true)}</dd>
+      <dt>성함</dt><dd><b>${esc(r.name)}</b>${r.member_id ? ' <span class="chip c-executed">회원</span>' : ' <span class="chip c-neutral">비회원</span>'}</dd>
+      <dt>연락처</dt><dd><a href="tel:${esc(r.phone)}" style="color:var(--orange);font-weight:700">${esc(r.phone)}</a></dd>
+      <dt>이메일</dt><dd>${esc(r.email || '-')}</dd>
+      <dt>문의 유형</dt><dd>${esc(r.type)}</dd>
+      <dt>사건번호</dt><dd>${esc(r.case_no || '-')}</dd>
+      <dt>소재지</dt><dd>${esc(r.property_addr || '-')}</dd>
+      <dt>문의 내용</dt><dd style="white-space:pre-wrap">${esc(r.message || '-')}</dd>
+      <dt>유입 경로</dt><dd>${esc(SRC[r.source] || r.source || '-')}</dd>
+      <dt>1차 응답</dt><dd>${r.first_reply_at ? dt(r.first_reply_at, true) : '<span style="color:var(--crit);font-weight:700">아직 응답 전</span>'}</dd>
+    </dl>
+    <div class="msg" id="drwMsg"></div>
+    <div class="row2">
+      <div class="fld"><label class="lbl" for="eSt">진행 상태</label>
+        <select class="in" id="eSt">${Object.entries(ST).map(([k, v]) =>
+          `<option value="${k}" ${r.status === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div>
+      <div class="fld"><label class="lbl" for="eAs">담당자</label>
+        <input class="in" id="eAs" value="${esc(r.assignee || '')}" placeholder="담당자명"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label class="lbl" for="ePr">우선순위</label>
+        <select class="in" id="ePr">
+          <option value="high" ${r.priority === 'high' ? 'selected' : ''}>높음</option>
+          <option value="normal" ${r.priority === 'normal' ? 'selected' : ''}>보통</option>
+          <option value="low" ${r.priority === 'low' ? 'selected' : ''}>낮음</option></select></div>
+      <div class="fld"><label class="lbl" for="eRj">부결 사유</label>
+        <select class="in" id="eRj"><option value="">해당 없음</option>
+          ${Object.entries(RJ).filter(([k]) => k !== '미기재').map(([k, v]) =>
+            `<option value="${k}" ${r.reject_reason === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    </div>
+    <div class="fld"><label class="lbl" for="eMemo">상담 메모</label>
+      <textarea class="in" id="eMemo" placeholder="통화 내용, 필요 서류, 다음 할 일 등">${esc(r.admin_memo || '')}</textarea></div>
+    <div style="display:flex;gap:9px">
+      <button class="btn btn--pri" id="eSave" style="flex:1">저장</button>
+      <button class="btn btn--ghost" id="eDeal">딜로 등록</button>
+      <button class="btn btn--ghost" id="eDel" style="color:var(--crit)">삭제</button>
+    </div>`;
+  drawer(true);
+
+  $('#eSave').onclick = async () => {
+    const res = await api('/admin/consults/' + r.id, { method: 'PATCH', body: {
+      status: $('#eSt').value, assignee: $('#eAs').value, priority: $('#ePr').value,
+      reject_reason: $('#eRj').value, admin_memo: $('#eMemo').value } });
+    if (res.ok) { say('#drwMsg', '저장했습니다.', 'ok'); loadConsults(); if (curPage === 'dash') loadDash(); }
+    else say('#drwMsg', res.message);
+  };
+  $('#eDeal').onclick = () => {
+    drawer(false);
+    go('deal');
+    setTimeout(() => openDeal(null, {
+      consult_id: r.id,
+      title: r.property_addr || r.case_no || (r.name + ' 상담 건'),
+      case_no: r.case_no || '', address: r.property_addr || '',
+      channel: /NPL/i.test(r.type) ? 'npl' : /공매/.test(r.type) ? 'onbid' : 'auction',
+    }), 180);
+  };
+  $('#eDel').onclick = async () => {
+    if (!confirm('이 상담 기록을 삭제합니다. 되돌릴 수 없습니다. 계속할까요?')) return;
+    const res = await api('/admin/consults/' + r.id, { method: 'DELETE' });
+    if (res.ok) { drawer(false); loadConsults(); }
+  };
+}
+
+/* ── 회원 관리 ─────────────────────────────────────────────── */
+async function loadMembers() {
+  const p = Pstate.m;
+  const d = await api(`/admin/members?q=${encodeURIComponent(p.q)}&limit=${PAGE}&offset=${p.off}`);
+  const tb = $('#mBody');
+  if (!d.ok) { tb.innerHTML = `<tr><td colspan="10" class="empty">${esc(d.message)}</td></tr>`; return; }
+  $('#badgeM').textContent = d.total;
+  if (!d.items.length) { tb.innerHTML = `<tr><td colspan="10" class="empty">조건에 맞는 회원이 없습니다.</td></tr>`; $('#mPage').innerHTML = ''; return; }
+  tb.innerHTML = d.items.map(r => `<tr>
+    <td class="c num">${r.id}</td>
+    <td class="nowrap">${dt(r.created_at)}</td>
+    <td><b>${esc(r.name)}</b>${r.company ? `<br><span style="font-size:12.5px;color:var(--muted-2)">${esc(r.company)}</span>` : ''}</td>
+    <td class="ell">${esc(r.email)}</td>
+    <td class="nowrap">${esc(r.phone)}</td>
+    <td class="c">${esc(MT[r.member_type] || '-')}</td>
+    <td class="ell">${esc(r.interest || '-')}</td>
+    <td>${esc(SRC[r.source] || r.source || '-')}</td>
+    <td class="c">${r.status === 'active' ? '<span class="chip c-executed">활동</span>'
+      : r.status === 'dormant' ? '<span class="chip c-neutral">휴면</span>' : '<span class="chip c-rejected">탈퇴</span>'}</td>
+    <td class="c"><button class="btn btn--ghost btn--sm" data-mid="${r.id}">상세</button></td>
+  </tr>`).join('');
+  pager('#mPage', d.total, p, loadMembers);
+  window.__members = d.items;
+}
+
+function openMember(id) {
+  const r = (window.__members || []).find(x => x.id === id); if (!r) return;
+  $('#drwT').textContent = `회원 #${r.id} · ${r.name}`;
+  $('#drwB').innerHTML = `
+    <dl class="dl">
+      <dt>가입일</dt><dd>${dt(r.created_at, true)}</dd>
+      <dt>이름</dt><dd><b>${esc(r.name)}</b></dd>
+      <dt>이메일</dt><dd>${esc(r.email)}</dd>
+      <dt>연락처</dt><dd><a href="tel:${esc(r.phone)}" style="color:var(--orange);font-weight:700">${esc(r.phone)}</a></dd>
+      <dt>회원 유형</dt><dd>${esc(MT[r.member_type] || '-')}</dd>
+      <dt>법인명</dt><dd>${esc(r.company || '-')}</dd>
+      <dt>사업자번호</dt><dd>${esc(r.biz_no || '-')}</dd>
+      <dt>관심 분야</dt><dd>${esc(r.interest || '-')}</dd>
+      <dt>활동 지역</dt><dd>${esc(r.region || '-')}</dd>
+      <dt>경험</dt><dd>${esc(EXP[r.experience] || '-')}</dd>
+      <dt>유입 경로</dt><dd>${esc(SRC[r.source] || r.source || '-')}</dd>
+      <dt>마케팅 수신</dt><dd>${r.agree_marketing ? '동의' : '미동의'}</dd>
+      <dt>최근 로그인</dt><dd>${r.last_login_at ? dt(r.last_login_at, true) : '-'}</dd>
+    </dl>
+    <div class="msg" id="drwMsg"></div>
+    <div class="fld"><label class="lbl" for="mSt">회원 상태</label>
+      <select class="in" id="mSt">
+        <option value="active" ${r.status === 'active' ? 'selected' : ''}>활동</option>
+        <option value="dormant" ${r.status === 'dormant' ? 'selected' : ''}>휴면</option>
+        <option value="withdrawn" ${r.status === 'withdrawn' ? 'selected' : ''}>탈퇴</option></select></div>
+    <div class="fld"><label class="lbl" for="mMemo">관리 메모</label>
+      <textarea class="in" id="mMemo">${esc(r.memo || '')}</textarea></div>
+    <button class="btn btn--pri" id="mSave" style="width:100%">저장</button>`;
+  drawer(true);
+  $('#mSave').onclick = async () => {
+    const res = await api('/admin/members/' + r.id, { method: 'PATCH', body: { status: $('#mSt').value, memo: $('#mMemo').value } });
+    if (res.ok) { say('#drwMsg', '저장했습니다.', 'ok'); loadMembers(); } else say('#drwMsg', res.message);
+  };
+}
+
+/* ── 딜 파이프라인 ─────────────────────────────────────────── */
+async function loadDeals() {
+  const d = await api('/admin/deals?stage=' + Pstate.d.stage);
+  const tb = $('#dBody');
+  if (!d.ok) { tb.innerHTML = `<tr><td colspan="12" class="empty">${esc(d.message)}</td></tr>`; return; }
+  if (!d.items.length) { tb.innerHTML = `<tr><td colspan="12" class="empty">등록된 물건이 없습니다. ‘물건 등록’으로 추가해 주세요.</td></tr>`; return; }
+  tb.innerHTML = d.items.map(r => {
+    const ltv = (r.appraised > 0 && r.loan_amount > 0) ? Math.round(r.loan_amount / r.appraised * 1000) / 10 : null;
+    const od = r.overdue_days > 0;
+    return `<tr>
+      <td class="c num">${r.id}</td>
+      <td class="ell"><b>${esc(r.title)}</b>${od ? ' <span class="chip c-rejected">연체 ' + r.overdue_days + '일</span>' : ''}</td>
+      <td class="c">${esc(CH[r.channel] || r.channel)}</td>
+      <td class="nowrap">${esc(r.case_no || '-')}</td>
+      <td class="r">${won(r.appraised)}</td>
+      <td class="r">${won(r.bid_price)}</td>
+      <td class="r"><b>${won(r.loan_amount)}</b></td>
+      <td class="r">${ltv === null ? '-' : ltv + '%'}</td>
+      <td class="r">${r.rate == null ? '-' : r.rate + '%'}</td>
+      <td class="nowrap">${dOnly(r.maturity_at)}</td>
+      <td class="c">${chip(DST, r.stage)}</td>
+      <td class="c"><button class="btn btn--ghost btn--sm" data-did="${r.id}">편집</button></td>
+    </tr>`; }).join('');
+  window.__deals = d.items;
+}
+
+function openDeal(id, preset) {
+  const r = id ? (window.__deals || []).find(x => x.id === id) : (preset || {});
+  const v = (k, dflt) => (r[k] ?? dflt ?? '');
+  $('#drwT').textContent = id ? `물건 #${id} 편집` : '물건 등록';
+  $('#drwB').innerHTML = `
+    <div class="msg" id="drwMsg"></div>
+    <div class="fld"><label class="lbl" for="fTitle">물건 표시명 *</label>
+      <input class="in" id="fTitle" value="${esc(v('title'))}" placeholder="예) 강남 논현동 근린상가"></div>
+    <div class="row2">
+      <div class="fld"><label class="lbl" for="fCh">채널</label>
+        <select class="in" id="fCh">${Object.entries(CH).map(([k, t]) =>
+          `<option value="${k}" ${v('channel', 'auction') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="fld"><label class="lbl" for="fCase">사건번호 / 물건관리번호</label>
+        <input class="in" id="fCase" value="${esc(v('case_no'))}" placeholder="2026타경12345"></div>
+    </div>
+    <div class="fld"><label class="lbl" for="fAddr">소재지</label>
+      <input class="in" id="fAddr" value="${esc(v('address'))}"></div>
+    <div class="row3">
+      <div class="fld"><label class="lbl" for="fAp">감정가 (원)</label>
+        <input class="in num" id="fAp" inputmode="numeric" value="${v('appraised')}"></div>
+      <div class="fld"><label class="lbl" for="fMin">최저매각가 (원)</label>
+        <input class="in num" id="fMin" inputmode="numeric" value="${v('min_bid')}"></div>
+      <div class="fld"><label class="lbl" for="fBid">낙찰·매입가 (원)</label>
+        <input class="in num" id="fBid" inputmode="numeric" value="${v('bid_price')}"></div>
+    </div>
+    <div class="row3">
+      <div class="fld"><label class="lbl" for="fSen">선순위 채권 (원)</label>
+        <input class="in num" id="fSen" inputmode="numeric" value="${v('senior_debt')}"></div>
+      <div class="fld"><label class="lbl" for="fBur">인수 부담 (원)</label>
+        <input class="in num" id="fBur" inputmode="numeric" value="${v('burden')}"></div>
+      <div class="fld"><label class="lbl" for="fFail">유찰 횟수</label>
+        <input class="in num" id="fFail" inputmode="numeric" value="${v('fail_count', 0)}"></div>
+    </div>
+    <div class="row3">
+      <div class="fld"><label class="lbl" for="fLoan">실행 금액 (원)</label>
+        <input class="in num" id="fLoan" inputmode="numeric" value="${v('loan_amount')}"></div>
+      <div class="fld"><label class="lbl" for="fRate">약정이자율 (연 %)</label>
+        <input class="in num" id="fRate" inputmode="decimal" value="${v('rate')}" placeholder="14.5"></div>
+      <div class="fld"><label class="lbl" for="fOd">연체일수</label>
+        <input class="in num" id="fOd" inputmode="numeric" value="${v('overdue_days', 0)}"></div>
+    </div>
+    <div class="fld"><label class="lbl" for="fSp">특수 권리</label>
+      <input class="in" id="fSp" value="${esc(v('special_rights'))}" placeholder="유치권 신고 / 법정지상권 여지 등"></div>
+    <div class="row3">
+      <div class="fld"><label class="lbl" for="fStage">단계</label>
+        <select class="in" id="fStage">${Object.entries(DST).map(([k, t]) =>
+          `<option value="${k}" ${v('stage', 'review') === k ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></div>
+      <div class="fld"><label class="lbl" for="fEx">실행일</label>
+        <input class="in" type="date" id="fEx" value="${v('executed_at')}"></div>
+      <div class="fld"><label class="lbl" for="fMa">만기일</label>
+        <input class="in" type="date" id="fMa" value="${v('maturity_at')}"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label class="lbl" for="fRj">부결 사유</label>
+        <select class="in" id="fRj"><option value="">해당 없음</option>
+          ${Object.entries(RJ).filter(([k]) => k !== '미기재').map(([k, t]) =>
+            `<option value="${k}" ${v('reject_reason') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="fld"><label class="lbl" for="fAs">담당자</label>
+        <input class="in" id="fAs" value="${esc(v('assignee'))}"></div>
+    </div>
+    <div class="fld"><label class="lbl" for="fMemo">메모</label>
+      <textarea class="in" id="fMemo" placeholder="권리분석 요점, 출구 계획 등">${esc(v('memo'))}</textarea></div>
+    <div style="display:flex;gap:9px">
+      <button class="btn btn--pri" id="fSave" style="flex:1">${id ? '저장' : '등록'}</button>
+      ${id ? '<button class="btn btn--ghost" id="fDel" style="color:var(--crit)">삭제</button>' : ''}
+    </div>`;
+  drawer(true);
+
+  $('#fSave').onclick = async () => {
+    if (!$('#fTitle').value.trim()) { say('#drwMsg', '물건 표시명을 입력해 주세요.'); return; }
+    const body = {
+      consult_id: r.consult_id || null,
+      title: $('#fTitle').value, channel: $('#fCh').value, case_no: $('#fCase').value,
+      address: $('#fAddr').value, appraised: $('#fAp').value, min_bid: $('#fMin').value,
+      bid_price: $('#fBid').value, senior_debt: $('#fSen').value, burden: $('#fBur').value,
+      loan_amount: $('#fLoan').value, rate: $('#fRate').value, fail_count: $('#fFail').value,
+      overdue_days: $('#fOd').value, special_rights: $('#fSp').value, stage: $('#fStage').value,
+      executed_at: $('#fEx').value, maturity_at: $('#fMa').value,
+      reject_reason: $('#fRj').value, assignee: $('#fAs').value, memo: $('#fMemo').value,
+    };
+    const res = id ? await api('/admin/deals/' + id, { method: 'PATCH', body })
+                   : await api('/admin/deals', { method: 'POST', body });
+    if (res.ok) { drawer(false); loadDeals(); } else say('#drwMsg', res.message);
+  };
+  if (id) $('#fDel').onclick = async () => {
+    if (!confirm('이 물건 기록을 삭제합니다. 계속할까요?')) return;
+    const res = await api('/admin/deals/' + id, { method: 'DELETE' });
+    if (res.ok) { drawer(false); loadDeals(); }
+  };
+}
+
+/* ── 공지사항 ──────────────────────────────────────────────── */
+async function loadNotices() {
+  const d = await api('/admin/notices');
+  const tb = $('#nBody');
+  if (!d.ok) { tb.innerHTML = `<tr><td colspan="6" class="empty">${esc(d.message)}</td></tr>`; return; }
+  tb.innerHTML = d.items.length ? d.items.map(r => `<tr>
+    <td class="c num">${r.id}</td><td class="nowrap">${dOnly(r.posted_at)}</td>
+    <td class="c">${r.category === '중요' ? '<span class="chip c-new">중요</span>' : '<span class="chip c-neutral">공지</span>'}</td>
+    <td class="ell">${esc(r.title)}</td>
+    <td class="c">${r.is_public ? '공개' : '비공개'}</td>
+    <td class="c"><button class="btn btn--ghost btn--sm" data-nid="${r.id}" style="color:var(--crit)">삭제</button></td>
+  </tr>`).join('') : `<tr><td colspan="6" class="empty">등록된 공지가 없습니다.</td></tr>`;
+}
+
+/* ── 설정 ──────────────────────────────────────────────────── */
+async function loadSetting() {
+  const a = await api('/admin/accounts');
+  $('#aBody').innerHTML = (a.items || []).map(r => `<tr>
+    <td><b>${esc(r.name)}</b></td><td class="ell">${esc(r.email)}</td>
+    <td class="c">${r.role === 'owner' ? '최고관리자' : r.role === 'manager' ? '관리자' : '담당자'}</td>
+    <td class="nowrap">${r.last_login_at ? dt(r.last_login_at, true) : '-'}</td></tr>`).join('')
+    || `<tr><td colspan="4" class="empty">-</td></tr>`;
+  const l = await api('/admin/audit');
+  const ACT = { login: '로그인', login_failed: '로그인 실패', bootstrap: '최초 설치', export: 'CSV 내보내기',
+    update_consult: '상담 수정', delete_consult: '상담 삭제', update_member: '회원 수정',
+    create_deal: '물건 등록', update_deal: '물건 수정', delete_deal: '물건 삭제',
+    create_notice: '공지 등록', delete_notice: '공지 삭제', create_admin: '관리자 추가' };
+  $('#lBody').innerHTML = (l.items || []).map(r => `<tr>
+    <td class="nowrap">${dt(r.created_at, true)}</td><td>${esc(r.admin_name || '-')}</td>
+    <td>${esc(ACT[r.action] || r.action)}</td>
+    <td class="ell">${esc(r.detail || r.target || '-')}</td></tr>`).join('')
+    || `<tr><td colspan="4" class="empty">-</td></tr>`;
+}
+
+/* ── 서랍 ──────────────────────────────────────────────────── */
+function drawer(on) {
+  $('#drw').classList.toggle('on', on);
+  $('#dim').classList.toggle('on', on);
+  document.body.style.overflow = on ? 'hidden' : '';
+}
+$('#drwX').onclick = () => drawer(false);
+$('#dim').onclick = () => drawer(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+
+/* ── 화면 전환 ─────────────────────────────────────────────── */
+let curPage = 'dash';
+const TITLE = { dash: ['대시보드', ''], consult: ['상담 관리', '접수된 상담을 확인하고 진행 상태를 관리합니다'],
+  member: ['회원 관리', '가입 회원 정보와 활동 상태'], deal: ['딜 파이프라인', '물건 단위로 검토·실행·상환을 관리합니다'],
+  notice: ['공지사항', '홈페이지 공지사항을 직접 등록합니다'], setting: ['설정 · 기록', '관리자 계정과 활동 기록'] };
+
+function go(pg) {
+  curPage = pg;
+  $$('.side__a').forEach(a => a.classList.toggle('on', a.dataset.pg === pg));
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === 'pg-' + pg));
+  $('#pgTitle').textContent = TITLE[pg][0];
+  $('#pgSub').textContent = TITLE[pg][1];
+  $('#rangeSeg').style.display = pg === 'dash' ? '' : 'none';
+  ({ dash: loadDash, consult: loadConsults, member: loadMembers,
+     deal: loadDeals, notice: loadNotices, setting: loadSetting }[pg] || (() => {}))();
+}
+$('#nav').onclick = e => { const a = e.target.closest('.side__a'); if (a) go(a.dataset.pg); };
+$('#rangeSeg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#rangeSeg button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  DAYS = Number(b.dataset.d); loadDash();
+};
+
+/* 위임 이벤트 */
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const c = t.closest('[data-cid]'); if (c) { openConsult(Number(c.dataset.cid)); return; }
+  const m = t.closest('[data-mid]'); if (m) { openMember(Number(m.dataset.mid)); return; }
+  const d = t.closest('[data-did]'); if (d) { openDeal(Number(d.dataset.did)); return; }
+  const g = t.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const n = t.closest('[data-nid]');
+  if (n) {
+    if (!confirm('이 공지를 삭제할까요?')) return;
+    const res = await api('/admin/notices/' + n.dataset.nid, { method: 'DELETE' });
+    if (res.ok) loadNotices();
+  }
+});
+
+/* 필터 */
+$('#cStatus').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  $$('#cStatus button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  Pstate.c.status = b.dataset.s; Pstate.c.off = 0; loadConsults(); };
+$('#cSearch').onclick = () => { Pstate.c.q = $('#cQ').value.trim(); Pstate.c.off = 0; loadConsults(); };
+$('#cQ').onkeydown = e => { if (e.key === 'Enter') $('#cSearch').click(); };
+$('#mSearch').onclick = () => { Pstate.m.q = $('#mQ').value.trim(); Pstate.m.off = 0; loadMembers(); };
+$('#mQ').onkeydown = e => { if (e.key === 'Enter') $('#mSearch').click(); };
+$('#dStage').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  $$('#dStage button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  Pstate.d.stage = b.dataset.s; loadDeals(); };
+$('#dNew').onclick = () => openDeal(null);
+
+/* 공지 등록 */
+$('#nForm').onsubmit = async e => {
+  e.preventDefault();
+  const res = await api('/admin/notices', { method: 'POST', body: {
+    category: $('#nCat').value, title: $('#nTitle').value,
+    body: $('#nBody').value, posted_at: $('#nDate').value } });
+  if (res.ok) { $('#nForm').reset(); say('#nMsg', '등록했습니다.', 'ok'); loadNotices(); }
+  else say('#nMsg', res.message);
+};
+
+/* 관리자 추가 */
+$('#aForm').onsubmit = async e => {
+  e.preventDefault();
+  const res = await api('/admin/accounts', { method: 'POST', body: {
+    name: $('#aName').value, email: $('#aEmail').value,
+    password: $('#aPw').value, role: $('#aRole').value } });
+  if (res.ok) { $('#aForm').reset(); say('#aMsg', '계정을 추가했습니다.', 'ok'); loadSetting(); }
+  else say('#aMsg', res.message);
+};
+
+/* 로그아웃 */
+$('#logout').onclick = async () => { await api('/admin/logout', { method: 'POST' }); location.reload(); };
+
+/* ── 시작 ──────────────────────────────────────────────────── */
+$('#setupForm').onsubmit = async e => {
+  e.preventDefault();
+  const res = await api('/admin/bootstrap', { method: 'POST', body: {
+    setup_key: $('#sKey').value, name: $('#sName').value,
+    email: $('#sEmail').value, password: $('#sPw').value } });
+  if (res.ok) {
+    const li = await api('/admin/login', { method: 'POST', body: { email: $('#sEmail').value, password: $('#sPw').value } });
+    if (li.ok) location.reload(); else { $('#setupForm').style.display = 'none'; $('#loginForm').style.display = ''; }
+  } else say('#setupMsg', res.message);
+};
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const res = await api('/admin/login', { method: 'POST', body: { email: $('#lEmail').value, password: $('#lPw').value } });
+  if (res.ok) location.reload(); else say('#loginMsg', res.message);
+};
+
+(async function start() {
+  const st = await api('/admin/status');
+  if (st.admin) {
+    ME = st.admin;
+    $('#whoName').textContent = ME.name;
+    $('#whoRole').textContent = ME.role === 'owner' ? '최고관리자' : ME.role === 'manager' ? '관리자' : '담당자';
+    $('#app').classList.add('on');
+    $('#nDate').value = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    go('dash');
+  } else {
+    $('#gate').style.display = 'flex';
+    if (st.installed === false) $('#setupForm').style.display = '';
+    else { $('#loginForm').style.display = ''; setTimeout(() => $('#lEmail').focus(), 60); }
+  }
+})();
+})();
+</script>
+</body>
+</html>
